@@ -127,6 +127,10 @@ headings stay visible while scrolling through long tables. When the columns no
 longer fit, each record becomes a list of labeled values. The display keeps
 ✅, ❌ and ⚠️ intact and reserves two terminal cells for each.
 
+TUI App leaves the rightmost column empty for SSH clients that draw a scrollbar
+over the terminal. If your client covers a wider strip, start the app with
+`TUI_APP_RIGHT_MARGIN=2 tui-app` to leave two columns empty.
+
 Over SSH or in tmux, chat and prompts use your terminal's own background.
 This avoids painting over the second cell of an emoji on some clients.
 The cursor underlines wide characters. A dark terminal background works

@@ -1,5 +1,9 @@
 # Release history
 
+## v0.2.1
+
+Keep the right edge of chat, prompts, shortcut hints and settings visible when an SSH scrollbar covers the last column. The layout reserves one column on startup and after resizing. For wider scrollbars, run `TUI_APP_RIGHT_MARGIN=2 tui-app`.
+
 ## v0.2.0
 
 First portable release for Linux, macOS and Windows.

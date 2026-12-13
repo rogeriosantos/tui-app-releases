@@ -1,7 +1,7 @@
 # TUI App user install for Windows PowerShell 5.1 and PowerShell 7
 & {
     $ErrorActionPreference = 'Stop'
-    $version = 'v0.2.0'
+    $version = 'v0.2.1'
     $base = "https://github.com/rogeriosantos/tui-app-releases/releases/download/$version"
     $arch = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
     if ($env:OS -ne 'Windows_NT' -or $arch -ne 'AMD64') { throw 'TUI App requires Windows x64. For Linux and macOS use install.sh.' }

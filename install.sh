@@ -2,7 +2,7 @@
 # TUI App user install. The latest release always supplies a version-matched installer.
 (
   set -eu
-  version='v0.2.0'
+  version='v0.2.1'
   base="https://github.com/rogeriosantos/tui-app-releases/releases/download/$version"
   case "$(uname -s)" in
     Darwin) os=macos ;;
