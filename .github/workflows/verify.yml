@@ -6,6 +6,10 @@ on:
         description: Release tag
         default: v0.2.0
         required: true
+      latest:
+        type: boolean
+        description: Test the public latest links instead of the versioned installer
+        default: false
 permissions:
   contents: read
 jobs:
@@ -18,6 +22,7 @@ jobs:
     timeout-minutes: 10
     env:
       TAG: ${{ inputs.version }}
+      LATEST: ${{ inputs.latest }}
     steps:
       - name: Install, update and verify (macOS and Linux)
         if: runner.os != 'Windows'
@@ -27,7 +32,8 @@ jobs:
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           export TUI_APP_BIN_DIR="$RUNNER_TEMP/test path"
           url="https://github.com/rogeriosantos/tui-app-releases/releases/download/$TAG/install.sh"
-          curl -fsSL --retry 3 "$url" | sh
+          if [[ "$LATEST" = true ]]; then url="https://github.com/rogeriosantos/tui-app-releases/releases/latest/download/install.sh"; fi
+          curl -fsSL "$url" | sh
           "$TUI_APP_BIN_DIR/tui-app" --version | grep -Fx "tui-app ${TAG#v}"
           "$TUI_APP_BIN_DIR/tui-app" --help
           curl -fsSL --retry 3 "$url" | sh
@@ -40,6 +46,7 @@ jobs:
           if ($env:TAG -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Invalid version' }
           $env:TUI_APP_BIN_DIR = Join-Path $env:RUNNER_TEMP 'test path'
           $url = "https://github.com/rogeriosantos/tui-app-releases/releases/download/$env:TAG/install.ps1"
+          if ($env:LATEST -eq 'true') { $url = 'https://github.com/rogeriosantos/tui-app-releases/releases/latest/download/install.ps1' }
           irm $url | iex
           if ((tui-app --version) -ne ('tui-app ' + $env:TAG.Substring(1))) { throw 'Wrong version' }
           tui-app --help

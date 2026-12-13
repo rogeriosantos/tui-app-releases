@@ -1,6 +1,29 @@
 # TUI App user guide
 
-[Install and update](README.md)
+[Install and update](https://github.com/rogeriosantos/tui-app-releases#readme)
+
+## Command reference
+
+| Command | Use |
+| --- | --- |
+| `/config` | Edit connections, general settings, shortcuts and themes |
+| `/models` | List models for the current connection |
+| `/run <goal>` | Start a task and require evidence before success |
+| `/continue [details]` | Resume unfinished work or add missing information |
+| `/auto-continue [on/off/status/1–100]` | Control progress-based budget renewals |
+| `/reload` | Reopen this session with updated local code |
+| `/resume [id]` | Browse saved chats or open a session by ID |
+| `/new` | Start an empty chat in this project |
+| `/undo-run` | Review a rollback of eligible direct edits |
+| `/yolo` | Toggle tool permission bypass |
+| `/exit`, `/quit` | Save and leave the app |
+
+Use `tui-app --help` for launch flags. From a project folder, try an ordinary question first, then an explicit task such as `/run Add a usage example to README.md and verify the example is present`. Review the proposed changes and evidence in the task report. Use `/continue` for unfinished work after resolving a blocker.
+
+## Platform requirements
+
+The downloaded app includes its JavaScript runtime. Your repository still needs its own build and test dependencies. Automatic shell execution and executable verification checks require a supported Linux environment with Bubblewrap. On macOS and Windows, chat, file operations and session management work without Bubblewrap. Use a POSIX shell on PATH for manually approved shell tools. For end-to-end isolated verification on Windows, run the Linux build inside a Linux environment that supports user namespaces and Bubblewrap.
+
 
 ## Connect an LLM (OpenAI-compatible)
 The app talks to any OpenAI-format endpoint (OpenAI, Ollama `/v1`, LM Studio, vLLM,
@@ -62,7 +85,7 @@ Without a key the app runs in demo mode (canned replies); failed calls render as
   so you can type arguments. **Shift+Tab** still changes permission mode.
 - type + **Enter** submit · **Backspace** delete · **Esc** clears the draft
 - replies **stream** in as the model writes them; **Esc** while one is being written stops
-  it (the text so far is kept, marked "stopped") · Enter is ignored until the reply ends
+  it (the text so far is kept, marked "stopped") · ordinary prompts wait until the reply ends. You can use /reload, /auto-continue, /exit or /quit during a run
 - **←/→** move the cursor, **Ctrl+A/E** jump to the beginning/end, **Ctrl+U** clears
   the draft, and **Ctrl+K** deletes from the cursor to the end
 - **↑/↓** or **Ctrl+P / Ctrl+N** browse submitted prompts from all saved sessions.
@@ -445,3 +468,20 @@ If an older version stopped with “Workspace too large”, restart the TUI in
 the original project with `--resume <id>`, then type `/continue`. A task
 interrupted before its first snapshot will rebuild the index on resume.
 
+
+
+## Troubleshooting
+
+| Symptom | Action |
+| --- | --- |
+| Command not found | Restart the shell or run the installed binary by its full path. Check that the installer directory is on PATH. |
+| Checksum mismatch | Keep the existing executable. Download the installer again and compare the file with the versioned SHA256SUMS. |
+| Demo replies only | Open `/config`, save a connection and select its model. Check for environment overrides. |
+| Provider rejects tools | Choose a model with OpenAI-compatible function calling. Check the provider base URL and model identifier. |
+| No keyboard input | Start the app directly in an interactive terminal. Only the installer should be piped. |
+| SSH emoji clipping | Test an emoji at the same shell prompt. If it is clipped there too, check the desktop font, terminal and tmux width settings. |
+| Unavailable isolated checks | Use Linux with Bubblewrap and working user namespaces. A temporary package install disappears at the end of the command. |
+| No progress after a budget stop | Read the failed checks, supply missing information with `/continue` and avoid repeatedly granting more calls to an unchanged failure. |
+| Another writer updated the session | Return to the original project and reopen the saved ID with `/resume`. Do not run two workers against the same session. |
+
+A packaged update replaces the executable only. To reset configuration, first back up the config and sessions directories. Never paste API keys or unredacted session files into a public issue.
