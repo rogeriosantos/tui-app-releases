@@ -1,0 +1,48 @@
+name: Verify release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag
+        default: v0.2.0
+        required: true
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      TAG: ${{ inputs.version }}
+    steps:
+      - name: Install, update and verify (macOS and Linux)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          export TUI_APP_BIN_DIR="$RUNNER_TEMP/test path"
+          url="https://github.com/rogeriosantos/tui-app-releases/releases/download/$TAG/install.sh"
+          curl -fsSL --retry 3 "$url" | sh
+          "$TUI_APP_BIN_DIR/tui-app" --version | grep -Fx "tui-app ${TAG#v}"
+          "$TUI_APP_BIN_DIR/tui-app" --help
+          curl -fsSL --retry 3 "$url" | sh
+          "$TUI_APP_BIN_DIR/tui-app.previous" --self-test
+      - name: Install, update and verify (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:TAG -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw 'Invalid version' }
+          $env:TUI_APP_BIN_DIR = Join-Path $env:RUNNER_TEMP 'test path'
+          $url = "https://github.com/rogeriosantos/tui-app-releases/releases/download/$env:TAG/install.ps1"
+          irm $url | iex
+          if ((tui-app --version) -ne ('tui-app ' + $env:TAG.Substring(1))) { throw 'Wrong version' }
+          tui-app --help
+          irm $url | iex
+          if (!(Test-Path (Join-Path $env:TUI_APP_BIN_DIR 'tui-app.exe.previous'))) { throw 'Missing backup' }
+          tui-app --self-test
