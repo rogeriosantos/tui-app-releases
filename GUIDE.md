@@ -15,7 +15,7 @@
 | `/resume [id]` | Browse saved chats or open a session by ID |
 | `/new` | Start an empty chat in this project |
 | `/undo-run` | Review a rollback of eligible direct edits |
-| `/yolo` | Toggle tool permission bypass |
+| `/yolo` | Enable tool permission bypass. Use Shift+Tab to change modes |
 | `/exit`, `/quit` | Save and leave the app |
 
 Use `tui-app --help` for launch flags. From a project folder, try an ordinary question first, then an explicit task such as `/run Add a usage example to README.md and verify the example is present`. Review the proposed changes and evidence in the task report. Use `/continue` for unfinished work after resolving a blocker.
