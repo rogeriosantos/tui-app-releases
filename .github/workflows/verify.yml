@@ -4,7 +4,7 @@ on:
     inputs:
       version:
         description: Release tag
-        default: v0.2.1
+        default: v0.2.2
         required: true
       latest:
         type: boolean

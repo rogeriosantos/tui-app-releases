@@ -61,7 +61,9 @@ These checks detect download corruption. The binaries are not signed with a comm
 
 ## Updates, rollback and removal
 
-- Close the app and repeat the install command to update. The previous binary is retained next to the executable with a `.previous` suffix. To use a custom folder set `TUI_APP_BIN_DIR` before installation.
+- On Linux and macOS, if the running app is v0.2.2 or newer, repeat the install command in a second terminal using the same install directory. Then type `/reload` in the open session. Check the version in the reload notice.
+- On Windows or when upgrading from v0.2.1 or earlier, save the session ID, use `/exit`, run the installer, then use `tui-app --resume <id>`.
+- The installer keeps the previous binary alongside the executable with a `.previous` suffix. To use a custom folder set `TUI_APP_BIN_DIR` before installation.
 - To roll back, close the app and rename the previous binary to its original name. Alternatively, download an older release and run that version's installer. A versioned installer always fetches its own release.
 - `/reload` restarts the installed code and reopens the current chat. It does not download new versions. `tui-app --resume` reopens your latest saved chat after a new launch.
 - To uninstall, delete the installed binary and its optional backup. On Windows also remove its directory from your user PATH. Configuration and conversations are retained under `~/.config/tui-app` by default, including on Windows under the user profile. Back them up before deleting them. `XDG_CONFIG_HOME` and `TUI_APP_CONFIG` can change this location.

@@ -114,6 +114,19 @@ Without a key the app runs in demo mode (canned replies); failed calls render as
   and manually cancelled tasks stay idle. An ordinary chat reply stops without
   resending your prompt. A save conflict leaves the current app open.
 
+### Picking up an installed update
+
+On Linux and macOS, starting with a running copy of v0.2.2, run the installer
+in a second terminal and then type `/reload` in the original chat. The app
+checks the executable at its original location, reopens the conversation and
+shows the version it loaded. If that check fails, the chat stays open. Finish
+the installation at the same path and retry `/reload`. The command does not
+download updates or search for a different copy on your PATH.
+
+On Windows or when the running copy is v0.2.1 or older, note the session ID,
+use `/exit`, update, then run `tui-app --resume <id>`. A fresh launch uses
+the default permission mode and automatic continuation settings.
+
 Prompt history is built from all saved conversations in the active config directory
 at startup. It keeps repeated prompts in submission order, including prompts from
 resumed sessions. Switching conversations leaves history intact. Only the current
